@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plist version="1.0"><dict>
+<key>CFBundleExecutable</key><string>StationBench</string>
+<key>CFBundleIdentifier</key><string>io.github.cybershenyi.stationbench</string>
+<key>CFBundleName</key><string>StationBench</string>
+<key>CFBundleIconFile</key><string>Gauge.icns</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleVersion</key><string>3</string>
+<key>CFBundleShortVersionString</key><string>0.2.0</string>
+<key>LSMinimumSystemVersion</key><string>14.0</string>
+<key>NSHighResolutionCapable</key><true/>
+<key>NSAppleEventsUsageDescription</key><string>仅在勾选 Adobe Photoshop 后，使用测试副本执行六项图像操作。</string>
+<key>NSDesktopFolderUsageDescription</key><string>读取你选择的 PSD 文件和测试应用。</string>
+</dict></plist>

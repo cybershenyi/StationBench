@@ -1,0 +1,84 @@
+<!doctype html><html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'none'">
+<style>
+:root{color-scheme:light dark;--bg:#f4f5f7;--tile:white;--ink:#1c2230;--muted:#626b7a;--faint:#e4e6ec;--well:#f0f2f6;--accent:#176c5b;--btn:#194f47;--txt:white;--c0:#bb6800;--c1:#784bce;--c2:#086dc9;--warn:#ba3d34;--head:#222535}
+@media(prefers-color-scheme:dark){:root{--bg:#13151c;--tile:#1e212b;--ink:#f2f3f7;--muted:#a3abbe;--faint:#333844;--well:#282c37;--accent:#83eaca;--btn:#89ebcb;--txt:#142621;--c0:#ffc366;--c1:#b3a1ff;--c2:#62bbff;--warn:#ff9b88;--head:#292e3a}}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:14px -apple-system,BlinkMacSystemFont,sans-serif;font-variant-numeric:tabular-nums;-webkit-user-select:none}
+button,select{font:inherit;font-size:13px;cursor:pointer;color:inherit;border:1px solid var(--faint);background:var(--tile);padding:7px 12px;border-radius:8px;transition:background .15s}
+button:hover:enabled,select:hover:enabled{background:var(--well);border-color:var(--muted)}button:disabled,select:disabled{opacity:.42;cursor:default}button:active:enabled{transform:translateY(1px)}
+header,.line,.row,.who,.align,.brand,nav,.cell,.bar>div{display:flex;align-items:center;gap:10px}
+header{height:66px;background:var(--tile);border-bottom:1px solid var(--faint);padding:0 24px;gap:22px;position:sticky;top:0;z-index:2}
+.brand{letter-spacing:-.6px;font-size:21px;font-weight:730;gap:8px}.brand svg{color:var(--accent);width:31px;height:31px}
+nav{gap:0;margin-right:auto;border-left:1px solid var(--faint);padding-left:16px}
+nav button,.plain,.folder,.segment button{background:none;border-color:transparent}
+nav .selected,.active{background:var(--well);color:var(--accent);font-weight:650}
+small,.note,.hint{color:var(--muted);font-size:12px;line-height:1.6}.hint{font-size:13px}small{display:block}
+main{max-width:1500px;margin:auto;padding:21px 24px;display:grid;grid-template-columns:275px minmax(0,1fr);gap:20px}
+.panel,aside{border:1px solid var(--faint);background:var(--tile);border-radius:16px;overflow:hidden}
+aside{padding:20px;display:flex;flex-direction:column;gap:15px;align-self:start}
+h2,h3,p{margin:0}h2{font-size:18px}h3{font-size:14px}
+.line{justify-content:space-between}.who{padding:9px 0;gap:7px;cursor:pointer}.who+.who{border-top:1px solid var(--faint)}.who img{width:35px;height:35px}.who b{font-size:13px}.who small{font-size:11px}
+input{accent-color:var(--accent);width:16px;height:16px;margin:0}.folder{padding:5px;margin-left:auto;color:var(--muted);display:flex}
+svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.75}
+section{min-width:0}.field{border-top:1px solid var(--faint);padding-top:14px}.segment{display:flex;background:var(--well);padding:3px;border-radius:9px;margin:8px 0}
+.segment button{flex:1;padding:6px 0;border-radius:7px}.segment .on{background:var(--tile);box-shadow:0 1px 3px #0002;font-weight:650;color:var(--accent)}
+.primary{background:var(--btn);color:var(--txt);font-size:15px;font-weight:670;padding:13px;display:flex;align-items:center;justify-content:center;gap:9px;border:none;border-radius:10px}
+.primary:hover:enabled{background:var(--btn);filter:brightness(1.09)}
+.stop{background:var(--warn)!important;color:white}.action{color:var(--accent);padding:2px;border:0;background:none}
+.hero{border-radius:16px;background:linear-gradient(90deg,#141327ed,#24183190 45%,transparent 87%),url(summit.jpg) center 41%/cover;color:white;min-height:148px;padding:23px 26px;display:flex;flex-direction:column;justify-content:center;gap:9px;position:relative;overflow:hidden}
+.hero h2{font-size:27px;letter-spacing:-.5px}.hero p{font-size:13px;color:#f3eefc}.hero label{font-size:11px;font-weight:700;letter-spacing:2px;color:#a3f2d6}
+.hero button{position:absolute;right:16px;bottom:14px;background:#17182270;border-color:#fff5;color:white;font-size:12px}.hero button:hover:enabled{background:#171822b0}
+#progress{position:absolute;left:0;bottom:0;height:4px;background:#8dffda;transition:width .25s}
+#toolbar{margin:18px 0 12px}#toolbar h2{font-size:17px}.bar{display:grid;grid-template-columns:1.15fr repeat(var(--n),minmax(0,1fr));padding:0 18px;gap:13px;border-bottom:1px solid var(--faint)}
+.bar:last-child{border-bottom:0}.bar>div{min-height:57px;min-width:0;gap:10px}.bar.top>div{min-height:46px;font-size:13px;font-weight:600;gap:6px}
+.dot{height:8px;width:8px;border-radius:100%;background:var(--col);display:inline-block;flex-shrink:0}
+.op span{background:var(--well);color:var(--muted);padding:7px;display:flex;border-radius:8px}.op b{font-size:14px}.op small{font-size:11px}
+.value{display:flex;flex-direction:column;justify-content:center;align-items:stretch!important;gap:4px!important}
+.value b{font-size:16px;font-weight:590}.value em{font-style:normal;font-size:11px;color:var(--muted)}
+.track{height:4px;background:var(--well);border-radius:10px;overflow:hidden}.track div{background:var(--col);height:100%;border-radius:10px}
+.value .line{gap:3px;flex-wrap:wrap}.delta{font-size:11px;color:var(--muted)}.gain{color:var(--accent)}.loss,.error{color:var(--warn)}
+.wait{color:var(--muted);font-size:13px}.now{font-size:13px;color:var(--accent);font-weight:650}
+.now:before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;border:2px solid var(--faint);border-top-color:var(--accent);animation:spin .75s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}.sum{background:var(--well)}.sum .value b{font-size:20px;color:var(--col)}.sum>div{min-height:64px}.sum .track{background:var(--faint)}
+footer{margin:13px 0 0;line-height:1.65;font-size:12px;color:var(--muted)}footer p{margin-bottom:6px;overflow-wrap:anywhere;-webkit-user-select:text}
+#history{max-height:450px;overflow:auto}#history button{text-align:left;width:100%;margin:3px 0;line-height:1.7}
+body.big main{display:block;max-width:1330px}body.big aside{display:none}body.big .bar>div{min-height:70px}body.big .bar .value b{font-size:23px}body.big .delta,body.big .bar.top>div,body.big .op b{font-size:16px}
+dialog{border:1px solid var(--faint);background:var(--tile);color:inherit;border-radius:18px;width:550px;padding:26px;box-shadow:0 10px 50px #0002}
+dialog::backdrop{background:#0a0b1777}dialog p{margin:15px 0;line-height:1.65}#notice{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--tile);padding:12px 22px;border-radius:10px;z-index:10}
+[hidden]{display:none!important}
+@media(max-width:1060px){main{padding:15px;gap:14px;grid-template-columns:244px 1fr}aside{padding:15px}header{gap:12px;padding:0 15px}.bar{padding:0 12px;gap:9px}.bar>div{gap:6px}.op span{display:none}.bar .value b{font-size:14px}.bar .delta{font-size:10px}.bar.top>div{font-size:12px}.who{gap:5px}.who img{width:29px;height:29px}}
+@media(max-height:740px){.hero{min-height:100px;padding:13px 22px;gap:6px}.hero h2{font-size:22px}.bar>div{min-height:50px}aside{gap:9px}header{height:54px}main{padding-top:14px}.who{padding:6px 0}#toolbar{margin:12px 0}}
+.seconds{display:none}body.big .seconds{display:inline}
+body.big .hero{min-height:96px;padding:12px 22px;gap:5px}body.big .hero h2{font-size:22px}body.big .bar>div{min-height:59px}body.big .bar .value b{font-size:20px}body.big .delta{font-size:13px}
+#history button.selected{border-color:var(--accent);background:var(--well)}
+@media(max-width:1080px){body.big .seconds{display:none}}
+#filename{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:215px}
+.hero.local{background:linear-gradient(120deg,#11163c,#4930ad 70%,#8153ee)}
+[hidden]{display:none!important}
+</style>
+<header>
+<div class="brand"><img width="36" height="36" alt="" src="station-badge">StationBench</div>
+<nav><button id="new" onclick="view(false)">性能测试</button><button id="past" onclick="view(true)">历史记录</button></nav>
+<span class="note" id="host"></span><button id="pin" onclick="this.classList.toggle('active');post('pin',{on:this.classList.contains('active')})">窗口置顶</button><button onclick="$('info').showModal()">测试说明</button></header>
+<main><aside id="settings">
+<div class="line"><h2>测试软件</h2><button class="action" id="refresh" onclick="post('ready')">重新检测</button></div>
+<div id="apps"></div>
+<div class="field"><div class="line"><h3>测试文件</h3><button class="action" onclick="post('choosePSD')">选择 PSD…</button></div>
+<div id="local" hidden><div id="filename"></div><button class="action" onclick="custom=null;post('clearPSD');reset()">恢复内置样本</button></div><div class="segment" id="size"></div><small id="spec"></small></div>
+<div class="field"><h3>测试轮数</h3><div class="segment" id="times"></div><small id="method"></small></div>
+<button class="primary" id="run" onclick="start()"></button>
+<small id="help"></small>
+</aside>
+<aside id="pastbox" hidden><h2>历史记录</h2><small>本机最近 100 次测试</small><div id="history"></div><button onclick="view(false)">新建测试</button></aside>
+<section>
+<div class="hero"><label id="status"></label><h2 id="title"></h2><p id="detail"></p><button id="sample" onclick="post('sample',{width:report?.width||width})">保存测试 PSD</button><div id="progress"></div></div>
+<div class="line" id="toolbar"><h2>分项耗时 <span class="note">　越短越快</span></h2>
+<div class="align"><button id="wide" onclick="document.body.classList.toggle('big');this.textContent=document.body.classList.contains('big')?'退出演示':'演示模式'">演示模式</button><button id="export" onclick="save(true)">导出 CSV</button><button id="share" onclick="save(false)">导出报告</button></div></div>
+<div id="chart" class="panel"></div><footer id="foot"></footer>
+</section></main>
+<dialog id="info"><div class="line"><h2>测试方法 · Summit 1.1</h2><button onclick="$('info').close()">关闭</button></div>
+<p>内置样本为四层 RGB 8 位 PSD。自选文件使用同一份本地副本，保留原始宽高比，成绩单独标注。依次打开、双三次缩放到 75%、保存分层 PSD、拼合、执行半径 8 px 的高斯模糊、导出 PNG。输出须通过 PSD 尺寸（内置样本另查四层结构）、PNG 解码和尺寸检查。</p>
+<p>不计程序启动、样本生成和校验时间。Patchy 和 PhotoCraft Station 每轮使用独立配置。Patchy 使用后台脚本，PhotoCraft Station 使用独立桌面实例，包含本机接口往返和界面调度，Photoshop 使用应用内脚本。编码器、历史记录、GPU 和缓存策略可能不同。结果只反映这套流程，不代表全部修图性能。</p>
+<p>多轮会轮换软件顺序，分项取中位数，合计为分项之和。差值为当前耗时减基准耗时，百分比以基准耗时为分母。导出 CSV 可查看每一轮原始值。</p>
+<p>请先保存工作并处理 Photoshop 启动提示。运行中请勿编辑测试文档或在 PCS 测试窗口打开个人文件，独立实例会在该轮结束时关闭。Adobe 正在执行时停止会等脚本清理完毕。</p>
+<small>StationBench 0.2.0 · 本地运行 · 独立测试，分数与 PugetBench 不通用</small></dialog>
+<div id="notice" hidden></div><script src="ui.js"></script></html>
